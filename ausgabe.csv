@@ -1,0 +1,14 @@
+Datum,Kategorie,Betrag,Ueber 100.00
+2026-03-11,Verpflegung,32.50,nein
+2026-03-11,Fahrtkosten,102.45,ja
+2026-03-11,Equipment,345.00,ja
+
+Gesamtsumme,479.95
+
+Kategorie,Summe (€)
+Verpflegung,32.50
+Fahrtkosten,102.45
+Equipment,345.00
+
+Teuerste Einzelposition,Datum,Kategorie,Betrag
+,2026-03-11,Equipment,345.00
