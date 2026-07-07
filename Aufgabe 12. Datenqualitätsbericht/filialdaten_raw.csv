@@ -1,0 +1,11 @@
+filial_id,name,plz,mitarbeiter,eroeffnung
+1,Filiale A,10115,10,2020-01-15
+2,Filiale B,9999,-5,2019-05-20
+2,,ABCDE,8,2021-13-01
+4,Filiale D,80331,15,2018-07-10
+5,Filiale E,20095,0,2017-02-30
+6,Filiale F,1234,20,2016-03-15
+7,Filiale G,50667,-1,2015-11-05
+8,Filiale H,,12,
+9,Filiale I,70173,5,2014-06-25
+10,Filiale J,01067,7,2013-09-12

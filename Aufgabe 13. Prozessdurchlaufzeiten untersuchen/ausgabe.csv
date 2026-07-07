@@ -1,0 +1,8 @@
+Vorgang,Schritt,Bearbeitungszeit,Wartezeit,Status
+V1,Schritt 1,30.0,15.0,OK
+V1,Schritt 2,30.0,5.0,OK
+V1,Schritt 3,30.0,0.0,Überschritten
+V2,Schritt 1,30.0,10.0,OK
+V2,Schritt 2,40.0,0.0,OK
+V3,Schritt 1,50.0,20.0,OK
+V3,Schritt 2,90.0,0.0,Überschritten

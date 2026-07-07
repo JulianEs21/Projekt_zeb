@@ -1,0 +1,12 @@
+Index,Spalte,Altwert,Neu
+2,name,nan,UNBEKANNT
+7,plz,nan,UNBEKANNT
+7,eroeffnung,nan,UNBEKANNT
+2,filial_id,2,ENTFERNT
+1,plz,9999,00000
+5,plz,1234,00000
+7,plz,UNBEKANNT,00000
+1,mitarbeiter,-5,5
+6,mitarbeiter,-1,1
+4,eroeffnung,2017-02-30,1900-01-01
+7,eroeffnung,UNBEKANNT,1900-01-01

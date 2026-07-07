@@ -1,0 +1,27 @@
+Log-Level,Zeitstempel,Meldung,Millisekunden,Error,Langsam
+INFO,2026-07-01 08:15:23,Server start,120,Nein,Nein
+INFO,2026-07-01 08:16:05,Login successful,98,Nein,Nein
+INFO,2026-07-01 08:16:45,Retry started,245,Nein,Nein
+INFO,2026-07-01 08:17:12,Database connected,180,Nein,Nein
+ERROR,2026-07-01 08:18:01,Request failed,512,Ja,Ja
+WARN,2026-07-01 08:18:45,Retry started,305,Nein,Ja
+INFO,2026-07-01 08:19:10,Login successful,110,Nein,Nein
+INFO,2026-07-01 08:20:33,Request successful,290,Nein,Nein
+WARN,2026-07-01 09:02:14,Storage 85% full,340,Nein,Ja
+ERROR,2026-07-01 09:05:55,Request failed,678,Ja,Ja
+INFO,2026-07-01 09:06:12,Request successful,256,Nein,Nein
+INFO,2026-07-01 09:15:44,Login successful,95,Nein,Nein
+INFO,2026-07-01 10:01:05,Request executed,210,Nein,Nein
+ERROR,2026-07-01 10:02:33,Request failed,845,Ja,Ja
+WARN,2026-07-01 10:03:12,Retry started,315,Nein,Ja
+INFO,2026-07-01 10:04:50,Request successful,198,Nein,Nein
+INFO,2026-07-01 10:15:22,Login successful,102,Nein,Nein
+INFO,2026-07-01 11:00:00,Backup started,150,Nein,Nein
+INFO,2026-07-01 11:15:45,Backup executed successfully,275,Nein,Nein
+ERROR,2026-07-01 11:45:10,Request failed,932,Ja,Ja
+
+Zusammenfassung,Wert
+Einträge je Log-Level,INFO: 13; ERROR: 4; WARN: 3
+Error-Level-Meldungen,2026-07-01 08:18:01 - Request failed; 2026-07-01 09:05:55 - Request failed; 2026-07-01 10:02:33 - Request failed; 2026-07-01 11:45:10 - Request failed
+Langsame Anfragen,2026-07-01 08:18:01 - Request failed (512 ms); 2026-07-01 08:18:45 - Retry started (305 ms); 2026-07-01 09:02:14 - Storage 85% full (340 ms); 2026-07-01 09:05:55 - Request failed (678 ms); 2026-07-01 10:02:33 - Request failed (845 ms); 2026-07-01 10:03:12 - Retry started (315 ms); 2026-07-01 11:45:10 - Request failed (932 ms)
+Stunden mit den meisten Fehlern,8:00 - 1 Fehler; 9:00 - 1 Fehler; 10:00 - 1 Fehler; 11:00 - 1 Fehler

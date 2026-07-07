@@ -1,0 +1,20 @@
+2026-07-01 08:15:23, INFO, Server start, 120ms
+2026-07-01 08:16:05, INFO, Login successful, 98ms
+2026-07-01 08:16:45, INFO, Retry started, 245ms
+2026-07-01 08:17:12, INFO, Database connected, 180ms
+2026-07-01 08:18:01, ERROR, Request failed, 512ms
+2026-07-01 08:18:45, WARN, Retry started, 305ms
+2026-07-01 08:19:10, INFO, Login successful, 110ms
+2026-07-01 08:20:33, INFO, Request successful, 290ms
+2026-07-01 09:02:14, WARN, Storage 85% full, 340ms
+2026-07-01 09:05:55, ERROR, Request failed, 678ms
+2026-07-01 09:06:12, INFO, Request successful, 256ms
+2026-07-01 09:15:44, INFO, Login successful, 95ms
+2026-07-01 10:01:05, INFO, Request executed, 210ms
+2026-07-01 10:02:33, ERROR, Request failed, 845ms
+2026-07-01 10:03:12, WARN, Retry started, 315ms
+2026-07-01 10:04:50, INFO, Request successful, 198ms
+2026-07-01 10:15:22, INFO, Login successful, 102ms
+2026-07-01 11:00:00, INFO, Backup started, 150ms
+2026-07-01 11:15:45, INFO, Backup executed successfully, 275ms
+2026-07-01 11:45:10, ERROR, Request failed, 932ms
