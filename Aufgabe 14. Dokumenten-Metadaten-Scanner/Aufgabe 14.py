@@ -22,7 +22,7 @@ from tqdm import tqdm  # Fortschrittsanzeige
 from colorama import Fore, init as colorama_init
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # noqa: E402
 
 # Colorama initialisieren (für Windows wichtig)
 colorama_init(autoreset=True)

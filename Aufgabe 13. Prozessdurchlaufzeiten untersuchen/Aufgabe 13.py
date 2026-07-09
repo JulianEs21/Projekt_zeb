@@ -7,6 +7,7 @@ Markiert Vorgänge welche in ihrer Durchlaufzeit einen Grenzwert überschreiten
 
 import datetime as dt
 from collections import defaultdict
+import csv
 # Beispiel Daten: (Vorgang, Schritt, Startzeit, Endzeit)
 daten = [
     ("V1", "Schritt 1", "2026-07-03 08:00:00", "2026-07-03 08:30:00"),
@@ -84,10 +85,12 @@ def analyse_prozesse(daten):
 
 if __name__ == "__main__":
     ergebnisse = analyse_prozesse(daten)
-
     print("Prozessübersicht")
     print("=" * 72)
-    print(f"{'Vorgang':<8} {'Schritt':<14} {'Bearb.':>8} {'Warte':>8} {'Status':<18}")
+    print(
+        f"{'Vorgang':<8} {'Schritt':<14} "
+        f"{'Bearb.':>8} {'Warte':>8} {'Status':<18}"
+    )
     print("-" * 72)
     for vorgang, schritte in sorted(ergebnisse["vorgang_schritte"].items()):
         for index, (schritt, start, ende) in enumerate(schritte):
@@ -98,8 +101,15 @@ if __name__ == "__main__":
             else:
                 warte = 0.0
 
-            status = "Überschritten" if ergebnisse["durchlaufzeiten"][vorgang] > DURCHLAUF_GRENZE and index == len(schritte) - 1 else "OK"
-            print(f"{vorgang:<8} {schritt:<14} {dauer:>8.1f} {warte:>8.1f} {status:<18}")
+            is_überschritten = (
+                ergebnisse["durchlaufzeiten"][vorgang] > DURCHLAUF_GRENZE
+                and index == len(schritte) - 1
+            )
+            status = "Überschritten" if is_überschritten else "OK"
+            print(
+                f"{vorgang:<8} {schritt:<14} {dauer:>8.1f} "
+                f"{warte:>8.1f} {status:<18}"
+            )
 
     print("\nGesamtdurchlaufzeiten je Vorgang")
     print("-" * 40)
@@ -110,26 +120,43 @@ if __name__ == "__main__":
     print("\nDurchschnittliche & maximale Zeiten je Schritt")
     print("-" * 44)
     for schritt, stats in ergebnisse["schritt_avg_max"].items():
-        print(f"{schritt:<14} Ø {stats['avg']:>5.1f} Min  Max {stats['max']:>5.1f} Min")
+        avg = stats["avg"]
+        max_ = stats["max"]
+        print(
+            f"{schritt:<14} Ø {avg:>5.1f} Min  Max {max_:>5.1f} Min"
+        )
 
     print("\nLangsamster Schritt (nach Durchschnitt)")
     print("-" * 36)
     schritt, stats = ergebnisse["langsamster_schritt"]
     print(f"{schritt:<14} Ø {stats['avg']:>5.1f} Min")
-    
-    import csv
+    with open("ausgabe.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            ["Vorgang", "Schritt", "Bearbeitungszeit", "Wartezeit", "Status"]
+        )
+        for vorgang, schritte in sorted(
+            ergebnisse["vorgang_schritte"].items()
+        ):
+            for index, (schritt, start, ende) in enumerate(schritte):
+                dauer = (ende - start).total_seconds() / 60
+                if index < len(schritte) - 1:
+                    naechster_start = schritte[index + 1][1]
+                    warte = (naechster_start - ende).total_seconds() / 60
+                else:
+                    warte = 0.0
 
-with open("ausgabe.csv", "w", newline="", encoding="utf-8") as f:
-    writer = csv.writer(f)
-    writer.writerow(["Vorgang", "Schritt", "Bearbeitungszeit", "Wartezeit", "Status"])
-    for vorgang, schritte in sorted(ergebnisse["vorgang_schritte"].items()):
-        for index, (schritt, start, ende) in enumerate(schritte):
-            dauer = (ende - start).total_seconds() / 60
-            if index < len(schritte) - 1:
-                naechster_start = schritte[index + 1][1]
-                warte = (naechster_start - ende).total_seconds() / 60
-            else:
-                warte = 0.0
-
-            status = "Überschritten" if ergebnisse["durchlaufzeiten"][vorgang] > DURCHLAUF_GRENZE and index == len(schritte) - 1 else "OK"
-            writer.writerow([vorgang, schritt, round(dauer, 1), round(warte, 1), status])
+                is_exceeded = (
+                    ergebnisse["durchlaufzeiten"][vorgang]
+                    > DURCHLAUF_GRENZE
+                    and index == len(schritte) - 1
+                )
+                status = "Überschritten" if is_exceeded else "OK"
+                row = [
+                    vorgang,
+                    schritt,
+                    round(dauer, 1),
+                    round(warte, 1),
+                    status,
+                ]
+                writer.writerow(row)
