@@ -2,10 +2,10 @@ import java.util.Random;
 
 // Anleihen-Investment
 public class Bond implements Investment {
-    private final String name;
-    private final double fixedReturn;
+    private final String name = null;
+    private final double fixedReturn = 0;
 
-    public Bond(String name, double fixedReturn) {
+    public Bond() {
         this.name = name;
         this.fixedReturn = fixedReturn;
     }
@@ -18,5 +18,10 @@ public class Bond implements Investment {
     @Override
     public double simulateAnnualReturn(Random rand) {
         return fixedReturn;
+    }
+
+    @Override
+    public double simulateYear(Random rand) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }    

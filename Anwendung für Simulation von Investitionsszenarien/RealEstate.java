@@ -1,7 +1,7 @@
 import java.util.Random;
 
 // Immobilien-Investment
-public class RealEstate implements Investment {
+public abstract class RealEstate implements Investment {
     private final String name;
     private final double avgReturn;
     private final double volatility;

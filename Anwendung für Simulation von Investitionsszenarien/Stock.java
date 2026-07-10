@@ -1,10 +1,11 @@
 import java.util.Random;
 
 // Aktien-Investment
-public class Stock implements Investment {
+public abstract class Stock implements Investment {
     private final String name;
-    private final double angReturn;
+    private final double angReturn = 0;
     private final double volatility;
+    private final double avgReturn;
 
     public Stock(String name, double avgReturn, double volatility) {
         this.name = name;
@@ -20,5 +21,9 @@ public class Stock implements Investment {
     @Override
     public double simulateAnnualReturn(Random rand) {
         return avgReturn + volatility * rand.nextGaussian();
+    }
+
+    public double getAngReturn() {
+        return angReturn;
     }
 }

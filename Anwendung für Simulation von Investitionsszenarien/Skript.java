@@ -1,6 +1,8 @@
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
 import java.util.*;
 import javax.swing.*;
-import java.awt.*;
 
 /**
  * Hauptklasse für die Simulation
@@ -39,12 +41,21 @@ public class Skript {
                         System.out.println("Unbekannte Anlageklasse ignoriert: " + trimmed);
                     }
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Fehler bei Argumenten. Starte interaktiv.");
                 amount = readPositiveDouble(scanner, "Anlagebetrag in EUR: ");
                 years = readPositiveInt(scanner, "Anlagezeitraum in Jahren: ");
                 selectedInvestments = chooseInvestments(scanner);
             }
+
+            if (selectedInvestments.isEmpty()) {
+                System.out.println("Keine gültigen Anlageklassen gewählt.");
+                return;
+            }
+
+            System.out.println("amount = " + amount);
+            System.out.println("years = " + years);
+            System.out.println("selected =" + selectedInvestments.size());
         } else {
             amount = readPositiveDouble(scanner, "Anlagebetrag in EUR: ");
             years = readPositiveInt(scanner, "Anlagezeitraum in Jahren: ");
@@ -52,22 +63,28 @@ public class Skript {
         }
 
         // Simulation
-        List<Double> jahreswerte = new ArrayList<>();
+        final List<Double> jahreswerte = new ArrayList<>();
         double currentValue = amount;
+
         jahreswerte.add(currentValue);
 
-        for (int year = 1; year <= years; year++) {
-            double yearlyGrowth = 0;
+        for (int i = 0; i < years; i++) {
+            double durchschnitt = 0;
+
             for (Investment inv : selectedInvestments) {
-                yearlyGrowth += inv.simulateYear(rand); // Rendite in %
+                durchschnitt += inv.simulateYear(rand);
             }
-            yearlyGrowth /= selectedInvestments.size(); // Durchschnitt
-            currentValue *= (1 + yearlyGrowth / 100.0);
+
+            durchschnitt/= selectedInvestments.size();
+
+            currentValue *= (1 + durchschnitt / 100.0);
+
             jahreswerte.add(currentValue);
         }
-
+      
         // Konsolenausgabe
-        System.out.println("Endwert nach " + years + " Jahren: " + String.format("%.2f EUR", currentValue));
+        System.out.println("Endwert nach " + years + " Jahren: "
+                + String.format("%.2f EUR", currentValue));
 
         // Grafische Darstellung
         SwingUtilities.invokeLater(() -> {
@@ -168,18 +185,21 @@ interface Investment {
 
 // Beispielimplementierungen
 class Stock implements Investment {
+    @Override
     public double simulateYear(Random rand) {
         return rand.nextDouble() * 10 - 2; // -2% bis +8%
     }
 }
 
 class Bond implements Investment {
+    @Override
     public double simulateYear(Random rand) {
         return 2 + rand.nextDouble(); // 2% bis 3%
     }
 }
 
 class RealEstate implements Investment {
+    @Override
     public double simulateYear(Random rand) {
         return 1 + rand.nextDouble() * 4; // 1% bis 5%
     }
